@@ -16,3 +16,4 @@ __pycache__/
 
 # Bloqueamos los audios físicos para que la imagen sea súper ligera
 audios_base/
+vggish_modelo_local/
