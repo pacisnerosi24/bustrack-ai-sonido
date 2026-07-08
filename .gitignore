@@ -1,0 +1,18 @@
+# Ignorar entornos virtuales (¡El culpable del 1GB!)
+.venv/
+venv/
+env/
+
+# Ignorar archivos cacheados de Python
+__pycache__/
+*.pyc
+
+# Ignorar configuraciones del IDE (PyCharm)
+.idea/
+.vscode/
+
+# Ignorar variables de entorno locales (Por seguridad, Compose ya las inyecta)
+.env
+
+# Bloqueamos los audios físicos para que la imagen sea súper ligera
+audios_base/
