@@ -8,7 +8,7 @@ modelo_vggish = hub.load('./vggish_modelo_local')
 
 
 def extraer_huella(ruta_audio: str) -> list:
-    """Convierte un archivo .wav físico en un vector de 128 dimensiones."""
+    """Convierte un archivo de audio (.wav o .m4a) físico en un vector de 128 dimensiones."""
     audio_data, _ = librosa.load(ruta_audio, sr=32000, mono=True)
     embeddings = modelo_vggish(audio_data.astype(np.float32))
 

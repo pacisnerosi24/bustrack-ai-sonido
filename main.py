@@ -13,12 +13,18 @@ repo = QdrantRepository()
 @app.post("/api/v1/analizar")
 async def analizar_audio(file: UploadFile = File(...)):
     """Recibe un archivo de audio del backend de NestJS y lo analiza"""
-    if not file.filename.endswith('.wav'):
-        raise HTTPException(status_code=400, detail="El archivo debe ser .wav")
+    extensiones_validas = ('.wav', '.m4a')
 
-    # Guardamos el archivo temporalmente (KISS: evita problemas de memoria)
+    # Validamos que termine en alguna de las extensiones permitidas
+    if not file.filename.lower().endswith(extensiones_validas):
+        raise HTTPException(status_code=400, detail="El archivo debe ser .wav o .m4a")
+
+    # Extraemos la extensión real del archivo subido (.wav o .m4a)
+    ext = os.path.splitext(file.filename)[1].lower()
+
     try:
-        with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as tmp:
+        # Usamos la extensión dinámica en el sufijo del temporal
+        with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as tmp:
             contenido = await file.read()
             tmp.write(contenido)
             ruta_temporal = tmp.name

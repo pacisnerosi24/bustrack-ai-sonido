@@ -4,8 +4,8 @@ FROM python:3.10-slim
 # Directorio de trabajo dentro del contenedor
 WORKDIR /app
 
-# 1. Instalar dependencias del sistema operativo (CRÍTICO para librosa)
-RUN apt-get update && apt-get install -y libsndfile1 && rm -rf /var/lib/apt/lists/*
+# 1. Instalar dependencias del sistema operativo (CRÍTICO para librosa y soporte de .m4a)
+RUN apt-get update && apt-get install -y libsndfile1 ffmpeg && rm -rf /var/lib/apt/lists/*
 
 # 2. Copiar e instalar dependencias de Python
 COPY requirements.txt .

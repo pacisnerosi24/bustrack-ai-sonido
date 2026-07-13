@@ -58,20 +58,22 @@ class QdrantRepository:
         puntos = []
         id_contador = 1
 
-        # Diccionario para el reporte (KISS)
         reporte = {
             "emergencias": [],
             "normales": []
         }
 
-        # Mapeamos las carpetas físicas a la lógica de negocio
+        # Cambiamos las rutas para apuntar solo al directorio
         rutas = [
-            ('./audios_base/emergencias/*.wav', "Peligro", True, "emergencias"),
-            ('./audios_base/normales/*.wav', "Normal", False, "normales")
+            ('./audios_base/emergencias', "Peligro", True, "emergencias"),
+            ('./audios_base/normales', "Normal", False, "normales")
         ]
 
-        for ruta_glob, etiqueta, es_emergencia, categoria in rutas:
-            for archivo in glob.glob(ruta_glob):
+        for directorio, etiqueta, es_emergencia, categoria in rutas:
+            # Buscamos tanto .wav como .m4a en el directorio
+            archivos = glob.glob(f"{directorio}/*.wav") + glob.glob(f"{directorio}/*.m4a")
+
+            for archivo in archivos:
                 nombre_archivo = os.path.basename(archivo)
                 vector = extraer_huella(archivo)
 
@@ -81,14 +83,12 @@ class QdrantRepository:
                     payload={"etiqueta": etiqueta, "emergencia": es_emergencia, "archivo": nombre_archivo}
                 ))
 
-                # Registramos el archivo en nuestro reporte
                 reporte[categoria].append(nombre_archivo)
                 id_contador += 1
 
         if puntos:
             self.cliente.upsert(collection_name=self.coleccion, points=puntos)
 
-        # Devolvemos un objeto estructurado con el total y los detalles
         return {
             "total": len(puntos),
             "detalles": reporte
